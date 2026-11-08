@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', sans-serif;
+    --color-primary: #FFCA08;
+    --color-off-white: #F5F5F1;
+    --color-ink: #171717;
+    --color-muted: #5e5c57;
+    --color-line: #e6e4de;
+    --color-cream: #f4f3ef;
+    --color-yellow: #f5b400;
+}
+
+* {
+    font-family: var(--font-sans);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+section[id] {
+    scroll-margin-top: 6.5rem;
+}
+
+[data-category-filter].is-active {
+    background: #171717;
+    color: #fff;
+    border-color: #171717;
+}
+
+[data-category-filter].is-active [data-filter-count] {
+    color: #FFCA08;
+}
+
+[data-product-quote] {
+    width: min(32rem, calc(100% - 2rem));
+    max-height: calc(100% - 2rem);
+    margin: auto;
+    overflow: auto;
+    border: 0;
+    background: transparent;
+}
+
+[data-product-quote]::backdrop {
+    background: rgb(23 23 23 / 0.55);
+}
+
+.site-nav {
+    display: none;
+}
+
+.site-nav.is-open {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    width: 100%;
+    border-top: 1px solid var(--color-line);
+    padding: 0.75rem 0 0.25rem;
+}
+
+@media (min-width: 1024px) {
+    .site-nav,
+    .site-nav.is-open {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1.75rem;
+        width: auto;
+        border: 0;
+        padding: 0;
+    }
+}
+
+.site-nav summary {
+    list-style: none;
+}
+
+.site-nav summary::-webkit-details-marker {
+    display: none;
+}
+
+.menu-icon-close {
+    display: none;
+}
+
+[data-menu-toggle][aria-expanded='true'] .menu-icon-open {
+    display: none;
+}
+
+[data-menu-toggle][aria-expanded='true'] .menu-icon-close {
+    display: block;
+}
+
+.hero-copy {
+    padding: 4rem 1.5rem;
+}
+
+.workwear-copy {
+    padding: 4rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .hero-copy,
+    .workwear-copy {
+        padding-inline: 2.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-copy {
+        padding-top: 6rem;
+        padding-bottom: 6rem;
+        padding-left: max(2rem, calc((100vw - 76rem) / 2 + 2rem));
+        padding-right: 4rem;
+    }
+
+    .workwear-copy {
+        padding-top: 6rem;
+        padding-bottom: 6rem;
+        padding-right: max(2rem, calc((100vw - 76rem) / 2 + 2rem));
+        padding-left: 6rem;
+    }
+}
