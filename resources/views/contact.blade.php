@@ -24,14 +24,14 @@
                         <i data-lucide="phone" class="mt-0.5 h-4 w-4 shrink-0 text-ink"></i>
                         <div>
                             <p class="text-[11px] font-semibold tracking-[0.16em] text-[#8d8b86] uppercase">Call our team</p>
-                            <a href="{{ $phoneHref }}" class="mt-1 block text-lg font-bold tracking-[-0.02em] hover:text-[#5e5c57]">{{ $phone }}</a>
+                            <a href="{{ $phoneHref }}" class="mt-1 block text-lg font-bold tracking-[-0.02em] hover:text-muted">{{ $phone }}</a>
                         </div>
                     </div>
                     <div class="flex gap-3">
                         <i data-lucide="mail" class="mt-0.5 h-4 w-4 shrink-0 text-ink"></i>
                         <div>
                             <p class="text-[11px] font-semibold tracking-[0.16em] text-[#8d8b86] uppercase">Email sales</p>
-                            <a href="mailto:{{ $email }}" class="mt-1 block font-bold hover:text-[#5e5c57]">{{ $email }}</a>
+                            <a href="mailto:{{ $email }}" class="mt-1 block font-bold hover:text-muted">{{ $email }}</a>
                         </div>
                     </div>
                 </div>
@@ -41,10 +41,10 @@
                         <i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-ink"></i>
                         <div class="min-w-0">
                             <p class="text-[11px] font-semibold tracking-[0.16em] text-[#8d8b86] uppercase">Find us in {{ $city }}</p>
-                            <h3 class="mt-3 max-w-[12rem] text-xl font-bold leading-tight tracking-[-0.03em]">{{ $address }}</h3>
+                            <h3 class="mt-3 max-w-48 text-xl font-bold leading-tight tracking-[-0.03em]">{{ $address }}</h3>
                             <p class="mt-3 text-sm leading-relaxed text-[#6a6862]">{{ $postalLine }}<br>{{ $country }}</p>
                             @if ($websiteHref)
-                                <a href="{{ $websiteHref }}" class="mt-5 block border-t border-[#e4e1da] pt-4 text-sm font-medium text-ink hover:text-[#5e5c57]">{{ $websiteLabel }}</a>
+                                <a href="{{ $websiteHref }}" class="mt-5 block border-t border-[#e4e1da] pt-4 text-sm font-medium text-ink hover:text-muted">{{ $websiteLabel }}</a>
                             @endif
                         </div>
                     </div>
@@ -109,7 +109,7 @@
                         <textarea name="message" rows="5" required placeholder="Tell us about the task, hazards, sizes, product models and any branding needs." class="mt-1.5 w-full rounded-md border border-[#e4e2dc] bg-white px-3 py-2.5 text-sm outline-none placeholder:text-[#9a9792] focus:border-ink">{{ old('message') }}</textarea>
                     </label>
                     <div class="mt-5 flex flex-wrap items-center gap-4">
-                        <button type="submit" class="inline-flex items-center gap-3 rounded-sm bg-primary px-5 py-3 text-sm font-semibold text-ink transition hover:bg-[#e2a600]">
+                        <button type="submit" class="inline-flex items-center gap-3 bg-primary px-5 py-3 text-sm font-semibold text-ink transition hover:bg-[#e2a600]">
                             Submit enquiry
                             <i data-lucide="arrow-right" class="h-4 w-4"></i>
                         </button>
@@ -119,7 +119,7 @@
                 @if (session('quote_sent'))
                     <div class="py-16">
                         <h2 class="text-2xl font-extrabold tracking-[-0.03em]">Thank you. We have your enquiry.</h2>
-                        <p class="mt-3 max-w-sm text-sm leading-relaxed text-[#5e5c57]">Your reference is <strong>{{ session('quote_sent') }}</strong>. The sales team will come back with a practical next step.</p>
+                        <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted">Your reference is <strong>{{ session('quote_sent') }}</strong>. The sales team will come back with a practical next step.</p>
                     </div>
                 @endif
             </form>
@@ -131,14 +131,14 @@
                     <i data-lucide="clipboard-list" class="mt-1 h-5 w-5 shrink-0"></i>
                     <div>
                         <h2 class="text-lg font-bold">For procurement teams</h2>
-                        <p class="mt-2 text-sm leading-relaxed text-[#5e5c57]">Include product names, quantities, sizes and workplace hazards. A list of requirements helps us prepare a relevant quotation.</p>
+                        <p class="mt-2 text-sm leading-relaxed text-muted">Include product names, quantities, sizes and workplace hazards. A list of requirements helps us prepare a relevant quotation.</p>
                     </div>
                 </article>
                 <article class="flex gap-4">
                     <i data-lucide="scissors" class="mt-1 h-5 w-5 shrink-0"></i>
                     <div>
                         <h2 class="text-lg font-bold">For uniforms &amp; custom branding</h2>
-                        <p class="mt-2 text-sm leading-relaxed text-[#5e5c57]">Share garment types, measurements, logo artwork and preferred branding: in-house embroidery, screen printing or heat transfer.</p>
+                        <p class="mt-2 text-sm leading-relaxed text-muted">Share garment types, measurements, logo artwork and preferred branding: in-house embroidery, screen printing or heat transfer.</p>
                     </div>
                 </article>
             </div>

@@ -2,6 +2,17 @@ import './lucide';
 import $ from 'jquery';
 import slick from 'slick-carousel';
 
+const whenImageSettles = (img, done) => {
+    if (img.complete) {
+        done();
+
+        return;
+    }
+
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', done, { once: true });
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     const attachSlick = typeof slick === 'function' ? slick : slick.default;
     attachSlick(window, $);
@@ -60,9 +71,13 @@ document.addEventListener('DOMContentLoaded', () => {
             cards.forEach((card) => {
                 card.hidden = true;
             });
-            visible.forEach((card) => {
+            visible.forEach((card, index) => {
                 card.hidden = false;
                 grid.append(card);
+
+                if (!card.classList.contains('is-in')) {
+                    card.style.transitionDelay = index === 0 ? '' : `${Math.min(index, 5) * 80}ms`;
+                }
             });
             count.textContent = String(visible.length);
             empty.hidden = visible.length > 0;
@@ -354,11 +369,88 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reveals = [...document.querySelectorAll('.reveal')];
+
+    reveals.forEach((el) => {
+        const group = [...el.parentElement?.children ?? []].filter((child) => child.classList.contains('reveal'));
+        const index = group.indexOf(el);
+
+        if (group.length > 1 && index > 0) {
+            el.style.transitionDelay = `${Math.min(index, 5) * 80}ms`;
+        }
+    });
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+        reveals.forEach((el) => el.classList.add('is-in'));
+    } else {
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) {
+                    return;
+                }
+
+                entry.target.classList.add('is-in');
+                revealObserver.unobserve(entry.target);
+            });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+        reveals.forEach((el) => revealObserver.observe(el));
+    }
+
+    const viewLoads = new Map();
+    const viewObserver = 'IntersectionObserver' in window
+        ? new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) {
+                    return;
+                }
+
+                const start = viewLoads.get(entry.target);
+                viewObserver.unobserve(entry.target);
+                viewLoads.delete(entry.target);
+                start?.();
+            });
+        }, { rootMargin: '0px', threshold: 0.01 })
+        : null;
+
+    const whenInView = (el, start) => {
+        if (!viewObserver) {
+            start();
+
+            return;
+        }
+
+        viewLoads.set(el, start);
+        viewObserver.observe(el);
+    };
+
+    document.querySelectorAll('[data-lazy], [data-card-photo]').forEach((img) => {
+        const settle = () => {
+            img.closest('.lazy-frame')?.classList.add('is-clear');
+            img.closest('[data-product]')?.classList.remove('is-skeleton');
+        };
+
+        const start = () => {
+            if (img.dataset.src && img.getAttribute('src') !== img.dataset.src) {
+                img.src = img.dataset.src;
+            }
+
+            whenImageSettles(img, settle);
+        };
+
+        if (img.dataset.src && !img.getAttribute('src')) {
+            whenInView(img.closest('.lazy-frame') || img.closest('[data-product]') || img, start);
+
+            return;
+        }
+
+        start();
+    });
+
     const hero = document.querySelector('.hero-slider');
 
     if (hero) {
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
         $(hero).slick({
             dots: true,
             arrows: true,

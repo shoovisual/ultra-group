@@ -71,7 +71,7 @@
                     </div>
                 </div>
                 <div class="flex flex-col">
-                    <img src="{{ asset('images/home/hero.jpg') }}" alt="Two colleagues in yellow hard hats reviewing a tablet in a warehouse" class="h-72 w-full object-cover sm:h-[28rem] lg:h-auto lg:min-h-[520px] lg:flex-1">
+                    <x-lazy-image :src="asset('images/home/hero.jpg')" alt="Two colleagues in yellow hard hats reviewing a tablet in a warehouse" eager class="h-72 w-full sm:h-112 lg:h-auto lg:min-h-130 lg:flex-1" />
                     <p class="px-6 py-4 text-sm text-white/65 lg:px-8">Reviewed on site, with the people who wear it.</p>
                 </div>
             </div>
@@ -139,7 +139,7 @@
                 <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($capabilities as $card)
                         <article class="flex flex-col bg-white">
-                            <img src="{{ $card['image'] }}" alt="{{ $card['alt'] }}" class="aspect-[4/3] w-full object-cover">
+                            <x-lazy-image :src="$card['image']" :alt="$card['alt']" class="aspect-4/3 w-full" />
                             <div class="flex flex-1 flex-col p-6">
                                 <div class="flex items-start gap-4">
                                     <span class="text-xl font-medium text-[#9a9a9a]">{{ $card['number'] }}</span>
@@ -199,8 +199,8 @@
         </section>
 
         <section id="workwear" class="grid bg-ink text-white lg:grid-cols-2">
-            <div class="relative min-h-[28rem] lg:min-h-[40rem]">
-                <img src="{{ asset('images/home/workwear-tailor.jpg') }}" alt="A tailor cutting navy fabric on a wooden table in a sewing workshop" class="absolute inset-0 h-full w-full object-cover">
+            <div class="relative min-h-112 lg:min-h-160">
+                <x-lazy-image :src="asset('images/home/workwear-tailor.jpg')" alt="A tailor cutting navy fabric on a wooden table in a sewing workshop" class="absolute inset-0 h-full w-full" />
                 <div class="absolute right-5 bottom-5 z-10 w-52 bg-primary p-5 text-ink sm:right-8 sm:bottom-8">
                     <i data-lucide="scissors" class="h-5 w-5"></i>
                     <p class="mt-4 text-lg font-bold leading-tight">Your people. Your fit. Your identity.</p>
@@ -241,7 +241,7 @@
             <div class="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($industries as $industry)
                     <article>
-                        <img src="{{ asset('images/home/'.$industry['image']) }}" alt="{{ $industry['alt'] }}" class="aspect-[16/10] w-full rounded-md object-cover">
+                        <x-lazy-image :src="asset('images/home/'.$industry['image'])" :alt="$industry['alt']" class="aspect-16/10 w-full rounded-md" />
                         <div class="mt-4 flex items-start justify-between gap-3">
                             <h3 class="text-base font-bold tracking-[-0.01em]">{{ $industry['title'] }}</h3>
                             <i data-lucide="arrow-up-right" class="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true"></i>
@@ -301,7 +301,7 @@
                     </ul>
                 </div>
                 <figure>
-                    <img src="{{ asset('images/home/capability-folding.jpg') }}" alt="Hands folding navy fabric on a wooden tailoring table" class="aspect-[4/3] w-full rounded-md object-cover">
+                    <x-lazy-image :src="asset('images/home/capability-folding.jpg')" alt="Hands folding navy fabric on a wooden tailoring table" class="aspect-4/3 w-full rounded-md" />
                     <figcaption class="mt-4 flex items-start gap-3 text-sm leading-relaxed text-[#6b6b6b]">
                         <span class="mt-0.5 h-5 w-0.5 shrink-0 bg-primary" aria-hidden="true"></span>
                         Investing in the potential of local tailoring, customization and workwear capabilities.
@@ -427,7 +427,7 @@
                         </label>
                     </div>
                     <label class="mt-5 flex items-start gap-2.5 text-sm text-[#3d3d3d]">
-                        <input type="checkbox" name="consent" required class="mt-0.5 h-4 w-4 shrink-0 accent-[#FFCA08]">
+                        <input type="checkbox" name="consent" required class="mt-0.5 h-4 w-4 shrink-0 accent-primary">
                         I agree to be contacted by Ultra Solutions about this enquiry.
                     </label>
                     <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
@@ -441,7 +441,7 @@
                 @if (session('quote_sent'))
                     <div class="py-10">
                         <p class="text-lg font-bold">Thank you. We have your quotation request.</p>
-                        <p class="mt-2 max-w-sm text-sm leading-relaxed text-[#5e5c57]">Your reference is <strong>{{ session('quote_sent') }}</strong>. A member of the team will come back within one working day.</p>
+                        <p class="mt-2 max-w-sm text-sm leading-relaxed text-muted">Your reference is <strong>{{ session('quote_sent') }}</strong>. A member of the team will come back within one working day.</p>
                     </div>
                 @endif
             </form>

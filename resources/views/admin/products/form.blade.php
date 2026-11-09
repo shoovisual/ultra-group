@@ -89,7 +89,7 @@
             <section class="bg-white p-6">
                 <label class="flex items-start gap-3 text-sm">
                     <input type="hidden" name="is_active" value="0">
-                    <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $product->is_active)) class="mt-0.5 h-4 w-4 accent-[#FFCA08]">
+                    <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $product->is_active)) class="mt-0.5 h-4 w-4 accent-primary">
                     <span><span class="block font-semibold">Visible on the website</span><span class="text-xs text-[#6b6b6b]">Hidden products stay in the admin and can be re-enabled.</span></span>
                 </label>
                 <button type="submit" class="mt-5 inline-flex w-full items-center justify-between bg-primary px-4 py-3 text-sm font-semibold text-ink transition hover:bg-[#e2a600]">

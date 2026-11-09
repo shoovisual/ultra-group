@@ -64,7 +64,7 @@
 
         <section class="grid bg-ink text-white lg:grid-cols-2">
             <div class="relative min-h-112 lg:min-h-160">
-                <img src="{{ asset('images/home/workwear-tailor.jpg') }}" alt="A tailor cutting navy fabric on a wooden table in a sewing workshop" class="absolute inset-0 h-full w-full object-cover">
+                <x-lazy-image :src="asset('images/home/workwear-tailor.jpg')" alt="A tailor cutting navy fabric on a wooden table in a sewing workshop" class="absolute inset-0 h-full w-full" />
             </div>
             <div class="workwear-copy flex flex-col justify-center">
                 <x-section-header color="#F5B400">Local know-how. Practical solutions.</x-section-header>

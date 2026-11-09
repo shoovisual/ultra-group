@@ -55,7 +55,7 @@
                 <section id="{{ $solution->slug }}" class="scroll-mt-24 mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
                     <div class="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
                         <div>
-                            <img src="{{ $solution->imageUrl() }}" alt="{{ $solution->title }}" class="aspect-[4/3] w-full object-cover">
+                            <x-lazy-image :src="$solution->imageUrl()" :alt="$solution->title" class="aspect-[4/3] w-full" />
                         </div>
                         <div>
                             <x-section-header>{{ $solution->eyebrow }}</x-section-header>
@@ -99,7 +99,7 @@
             @elseif ($variant === 2)
                 <section id="{{ $solution->slug }}" class="scroll-mt-24 grid bg-ink text-white lg:grid-cols-2">
                     <div class="relative min-h-112 lg:min-h-160">
-                        <img src="{{ $solution->imageUrl() }}" alt="{{ $solution->title }}" class="absolute inset-0 h-full w-full object-cover">
+                        <x-lazy-image :src="$solution->imageUrl()" :alt="$solution->title" class="absolute inset-0 h-full w-full" />
                     </div>
                     <div class="workwear-copy flex flex-col justify-center">
                         <x-section-header color="#F5B400">{{ $solution->eyebrow }}</x-section-header>
@@ -148,7 +148,7 @@
                                 <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
                             </a>
                         </div>
-                        <img src="{{ $solution->imageUrl() }}" alt="{{ $solution->title }}" class="aspect-[4/3] w-full object-cover">
+                        <x-lazy-image :src="$solution->imageUrl()" :alt="$solution->title" class="aspect-[4/3] w-full" />
                     </div>
                 </section>
             @endif

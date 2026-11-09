@@ -21,7 +21,7 @@
                     @foreach ($articles as $article)
                         <article>
                             <a href="{{ route('news.show', $article) }}" class="group block">
-                                <img src="{{ $article->imageUrl() }}" alt="" class="aspect-[4/3] w-full object-cover">
+                                <x-lazy-image :src="$article->imageUrl()" alt="" class="aspect-[4/3] w-full" />
                                 <p class="mt-5 text-[11px] font-semibold tracking-[0.16em] text-[#8a8a8a] uppercase">{{ $article->category }} · {{ $article->published_at->format('j M Y') }}</p>
                                 <h2 class="mt-3 text-2xl font-semibold tracking-[-0.03em] group-hover:underline">{{ $article->title }}</h2>
                                 @if ($article->excerpt)

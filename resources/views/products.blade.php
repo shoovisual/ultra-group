@@ -43,7 +43,7 @@
 
             <div>
                 <div class="flex flex-col gap-4 border-b border-[#eceae4] pb-4 sm:flex-row sm:items-center sm:justify-between">
-                    <p class="text-sm text-[#5e5c57]"><span data-product-count>{{ count($products) }}</span> products · <span data-selected-count>0</span> selected</p>
+                    <p class="text-sm text-muted"><span data-product-count>{{ count($products) }}</span> products · <span data-selected-count>0</span> selected</p>
                     <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
                         <label class="sr-only" for="product-search">Search products</label>
                         <input id="product-search" data-product-search type="search" placeholder="Search catalogue" class="h-10 rounded-md border border-[#e4e2dc] bg-white px-3 text-sm outline-none focus:border-ink">
@@ -71,18 +71,18 @@
                         />
                     @endforeach
                 </div>
-                <p data-product-empty hidden class="mt-10 text-sm text-[#5e5c57]">No products match that search. Try another name, or talk to the team.</p>
+                <p data-product-empty hidden class="mt-10 text-sm text-muted">No products match that search. Try another name, or talk to the team.</p>
                 <p class="mt-8 text-xs leading-relaxed text-[#8a8680]">Prices are a guide for budgeting and can vary with specification, branding and quantity. VAT is excluded. Request a quotation for a confirmed price.</p>
             </div>
         </section>
 
         <section class="border-t border-[#eceae4] bg-[#f7f6f3]">
             <div class="mx-auto grid max-w-7xl items-center gap-8 px-6 py-12 lg:grid-cols-[16rem_1fr_auto] lg:px-8">
-                <img src="{{ asset('images/home/folding.jpg') }}" alt="Navy workwear being folded" class="aspect-[4/3] w-full rounded-lg object-cover">
+                <x-lazy-image :src="asset('images/home/folding.jpg')" alt="Navy workwear being folded" class="aspect-4/3 w-full rounded-lg" />
                 <div>
                     <x-section-header>From one conversation</x-section-header>
                     <h2 class="mt-3 text-3xl font-extrabold tracking-[-0.03em]">One brief. PPE, workwear and your identity.</h2>
-                    <p class="mt-3 max-w-xl text-sm leading-relaxed text-[#5e5c57]">Bring the task, the hazards and the team size. We will come back with a practical range — products, sizes and, where you need it, branding.</p>
+                    <p class="mt-3 max-w-xl text-sm leading-relaxed text-muted">Bring the task, the hazards and the team size. We will come back with a practical range — products, sizes and, where you need it, branding.</p>
                 </div>
                 <a href="{{ route('contact') }}" class="inline-flex w-fit items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-ink transition hover:bg-primary">Discuss your requirements</a>
             </div>

@@ -29,7 +29,7 @@
     </div>
 
     <div class="mt-6 overflow-x-auto bg-white">
-        <table class="w-full min-w-[56rem] text-sm">
+        <table class="w-full min-w-4xl text-sm">
             <thead class="text-left text-[11px] font-semibold tracking-[0.14em] text-[#8a8a8a] uppercase">
                 <tr>
                     <th class="px-5 py-3">Reference</th>

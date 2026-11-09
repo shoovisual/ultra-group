@@ -28,7 +28,7 @@
                     <input name="password" type="password" required autocomplete="current-password" class="mt-1.5 h-11 w-full border border-[#e4e2dc] px-3 text-sm outline-none focus:border-ink">
                 </label>
                 <label class="mt-4 flex items-center gap-2 text-sm text-[#3d3d3d]">
-                    <input type="checkbox" name="remember" class="h-4 w-4 accent-[#FFCA08]">
+                    <input type="checkbox" name="remember" class="h-4 w-4 accent-primary">
                     Keep me signed in
                 </label>
                 <button type="submit" class="mt-6 inline-flex w-full items-center justify-between bg-primary px-4 py-3 text-sm font-semibold text-ink transition hover:bg-[#e2a600]">

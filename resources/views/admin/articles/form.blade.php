@@ -57,7 +57,7 @@
             <section class="bg-white p-6">
                 <label class="flex items-start gap-3 text-sm">
                     <input type="hidden" name="is_published" value="0">
-                    <input type="checkbox" name="is_published" value="1" @checked(old('is_published', $article->is_published)) class="mt-0.5 h-4 w-4 accent-[#FFCA08]">
+                    <input type="checkbox" name="is_published" value="1" @checked(old('is_published', $article->is_published)) class="mt-0.5 h-4 w-4 accent-primary">
                     <span><span class="block font-semibold">Visible on the website</span><span class="text-xs text-[#6b6b6b]">Hidden articles stay in the admin.</span></span>
                 </label>
                 <button type="submit" class="mt-5 inline-flex w-full items-center justify-between bg-primary px-4 py-3 text-sm font-semibold text-ink transition hover:bg-[#e2a600]">

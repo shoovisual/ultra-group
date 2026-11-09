@@ -17,7 +17,7 @@
 
         <section class="mx-auto grid max-w-7xl items-start gap-10 px-6 py-12 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-16">
             <div class="border border-[#ddddd4] px-8 py-10 sm:px-12 sm:py-14">
-                <img src="{{ asset('images/products/'.$product['image']) }}" alt="{{ $product['name'] }}" class="mx-auto aspect-square w-full object-contain">
+                <x-lazy-image :src="asset('images/products/'.$product['image'])" :alt="$product['name']" fit="contain" class="mx-auto aspect-square w-full" />
             </div>
 
             <div class="lg:pt-4">

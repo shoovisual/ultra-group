@@ -21,7 +21,7 @@
                 </div>
             </header>
 
-            <img src="{{ $article->imageUrl() }}" alt="" class="mx-auto aspect-[16/7] w-full max-w-7xl object-cover">
+            <x-lazy-image :src="$article->imageUrl()" alt="" class="mx-auto aspect-[16/7] w-full max-w-7xl" />
 
             <div class="mx-auto max-w-3xl space-y-5 px-6 py-12 text-[15px] leading-relaxed text-[#3d3d3d] lg:px-8 lg:py-16">
                 @foreach ($article->paragraphs() as $paragraph)
