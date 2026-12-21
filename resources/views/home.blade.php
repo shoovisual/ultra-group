@@ -301,7 +301,7 @@
                     </ul>
                 </div>
                 <figure>
-                    <x-lazy-image :src="asset('images/home/capability-folding.jpg')" alt="Hands folding navy fabric on a wooden tailoring table" class="aspect-4/3 w-full rounded-md" />
+                    <x-lazy-image :src="asset('images/home/capability-folding.jpg')" alt="Hands folding navy fabric on a wooden tailoring table" class="aspect-4/3 w-full rounded-0" />
                     <figcaption class="mt-4 flex items-start gap-3 text-sm leading-relaxed text-[#6b6b6b]">
                         <span class="mt-0.5 h-5 w-0.5 shrink-0 bg-primary" aria-hidden="true"></span>
                         Investing in the potential of local tailoring, customization and workwear capabilities.
