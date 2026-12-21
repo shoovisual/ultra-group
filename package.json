@@ -15,6 +15,7 @@
         "vite": "^7.0.7"
     },
     "dependencies": {
+        "bootstrap-icons": "^1.13.2",
         "jquery": "^4.0.0",
         "lucide": "^1.68.0",
         "slick-carousel": "^2.0.0"

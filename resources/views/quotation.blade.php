@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'Quotation '.$quote->reference.' — Ultra Solutions')
+@section('title', 'Quotation '.$quote->reference.' Ultra Solutions')
 
 @section('content')
     <main class="bg-off-white">

@@ -1,12 +1,14 @@
 @extends('layouts.master')
 
-@section('title', 'Ultra Solutions — About us')
+@section('title', 'Ultra Solutions About us')
 @section('description', 'A Tanzanian-owned partner for protective equipment, workwear, and the people who wear them.')
 
 @section('content')
     <main>
         <x-inner-hero
             breadcrumb="About us / Who we are"
+            eyebrow="Who we are"
+            color="ffffff"
             title="A local partner. A people-first purpose."
         >
             Ultra Solutions is a Tanzanian-owned company supplying protective equipment, workwear, and the practical support that keeps both in use. We stay close to the teams who wear what we supply.
@@ -21,7 +23,7 @@
                 <div class="space-y-5 col-span-3 text-[15px] leading-relaxed text-[#5c5c5c] lg:pt-1">
                     <p class="text-lg">Ultra Solutions Limited is a Tanzanian-owned company serving organizations across Tanzania with health, safety, personal protective equipment and workforce solutions.</p>
                     <p>We were established to make dependable safety solutions more accessible in Tanzania. To us, safety is more than compliance: it means protecting people, strengthening organizations and enabling everyone to perform with confidence.</p>
-                    <p>Our approach combines quality products, practical expertise, responsive service and long-term value — from industrial and corporate workwear to uniforms shaped around your team.</p>
+                    <p>Our approach combines quality products, practical expertise, responsive service and long-term value from industrial and corporate workwear to uniforms shaped around your team.</p>
                 </div>
             </div>
 
@@ -47,13 +49,13 @@
                     @foreach ([
                         ['shield', 'Safety First', 'People and their wellbeing come before everything else. We begin with the risks of the job.'],
                         ['handshake', 'Reliability', 'Dependable products, clear communication and responsive service build lasting confidence.'],
-                        ['circle-check', 'Quality', 'We focus on practical, fit-for-purpose choices that bring value beyond the initial purchase.'],
-                        ['sprout', 'Responsibility', 'We consider how our choices affect people, workplaces, communities and resources.'],
+                        ['badge-check', 'Quality', 'We focus on practical, fit-for-purpose choices that bring value beyond the initial purchase.'],
+                        ['user-check', 'Responsibility', 'We consider how our choices affect people, workplaces, communities and resources.'],
                         ['refresh-cw', 'Continuous Improvement', 'We learn from experience and feedback, then refine the way we work.'],
-                        ['messages-square', 'Customer Partnership', 'We listen, understand and collaborate — rather than simply sell products.'],
+                        ['heart-handshake', 'Customer Partnership', 'We listen, understand and collaborate rather than simply sell products.'],
                     ] as [$icon, $title, $body])
                         <li class="border-t border-[#e3e1db] py-7">
-                            <i data-lucide="{{ $icon }}" class="h-5 w-5 text-[#3a3a3a]"></i>
+                            <span class="bg-primary/30 rounded-0 text-ink h-15 w-15 flex items-center justify-center"><i data-lucide="{{ $icon }}" class="text-ink h-8 w-8"></i></span>
                             <h3 class="mt-4 text-lg font-bold tracking-[-0.02em]">{{ $title }}</h3>
                             <p class="mt-2 max-w-sm text-sm leading-relaxed text-[#6a6a6a]">{{ $body }}</p>
                         </li>

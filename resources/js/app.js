@@ -2,6 +2,9 @@ import './lucide';
 import $ from 'jquery';
 import slick from 'slick-carousel';
 
+// Bootstrap Icons
+import 'bootstrap-icons/font/bootstrap-icons.css';
+
 const whenImageSettles = (img, done) => {
     if (img.complete) {
         done();

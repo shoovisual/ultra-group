@@ -22,7 +22,7 @@ class ProductSeeder extends Seeder
     {
         return [
             [
-                'name' => 'Ultra HD Safety Boots — Tan',
+                'name' => 'Ultra HD Safety Boots Tan',
                 'sku' => 'UHB-TAN-01',
                 'category' => 'footwear',
                 'label' => 'Footwear',

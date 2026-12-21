@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', $product['name'].' — Ultra Solutions')
+@section('title', $product['name'].' Ultra Solutions')
 @section('description', $product['blurb'])
 
 @section('content')

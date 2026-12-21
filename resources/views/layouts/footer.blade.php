@@ -20,8 +20,8 @@
                 <ul class="mt-6 flex flex-wrap gap-3" aria-label="Social media">
                     @foreach ($socials as $key => $social)
                         <li>
-                            <a href="{{ $social['url'] }}" target="_blank" rel="noopener" class="grid h-9 w-9 place-items-center border border-white/20 text-white/75 transition hover:border-primary hover:text-primary" aria-label="{{ $social['label'] }}">
-                                <i data-lucide="{{ $socialIcons[$key] ?? 'link' }}" class="h-4 w-4"></i>
+                            <a href="{{ $social['url'] }}" target="_blank" rel="noopener" class="flex transition hover:border-primary hover:text-primary" aria-label="{{ $social['label'] }}">
+                                <i class="bi bi-{{ $socialIcons[$key] }} h-4 w-4"></i>
                             </a>
                         </li>
                     @endforeach
@@ -32,20 +32,20 @@
             <h2 class="text-xs font-semibold tracking-[0.16em] text-white/45 uppercase">Our solutions</h2>
             <ul class="mt-4 space-y-2 text-sm text-white/75">
                 @foreach (\App\Models\Solution::ordered()->get() as $solution)
-                    <li><a href="{{ $solution->url() }}" class="hover:text-white">{{ $solution->title }}</a></li>
+                    <li><a href="{{ $solution->url() }}" class="hover:text-white flex items-center gap-2 py-1 border-b border-white/0 hover:border-b hover:border-white w-fit transition-all duration-300">{{ $solution->title }} <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a></li>
                 @endforeach
-                <li><a href="{{ route('products') }}" class="hover:text-white">Products</a></li>
-                <li><a href="{{ route('contact') }}" class="hover:text-white">Request a quotation</a></li>
+                {{-- <li><a href="{{ route('products') }}" class="hover:text-white">Products</a></li> --}}
+                {{-- <li><a href="{{ route('contact') }}" class="hover:text-white">Request a quotation</a></li> --}}
             </ul>
         </div>
         <div>
             <h2 class="text-xs font-semibold tracking-[0.16em] text-white/45 uppercase">Ultra Solutions</h2>
             <ul class="mt-4 space-y-2 text-sm text-white/75">
-                <li><a href="{{ route('about') }}" class="hover:text-white">About us</a></li>
-                <li><a href="{{ url('/#industries') }}" class="hover:text-white">Industries we serve</a></li>
-                <li><a href="{{ route('news') }}" class="hover:text-white">News and articles</a></li>
-                <li><a href="{{ route('about') }}#growth" class="hover:text-white">Responsible growth</a></li>
-                <li><a href="{{ route('contact') }}" class="hover:text-white">Contact us</a></li>
+                <li><a href="{{ route('about') }}" class="hover:text-white flex items-center gap-2 py-1 border-b border-white/0 hover:border-b hover:border-white w-fit transition-all duration-300">About us <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a></li>
+                <li><a href="{{ url('/#industries') }}" class="hover:text-white flex items-center gap-2 py-1 border-b border-white/0 hover:border-b hover:border-white w-fit transition-all duration-300">Industries we serve <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a></li>
+                <li><a href="{{ route('news') }}" class="hover:text-white flex items-center gap-2 py-1 border-b border-white/0 hover:border-b hover:border-white w-fit transition-all duration-300">News and articles <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a></li>
+                <li><a href="{{ route('about') }}#growth" class="hover:text-white flex items-center gap-2 py-1 border-b border-white/0 hover:border-b hover:border-white w-fit transition-all duration-300">Responsible growth <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a></li>
+                <li><a href="{{ route('contact') }}" class="hover:text-white flex items-center gap-2 py-1 border-b border-white/0 hover:border-b hover:border-white w-fit transition-all duration-300">Contact us <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a></li>
             </ul>
         </div>
         <div>
@@ -68,7 +68,7 @@
     </div>
     <div class="border-t border-white/10">
         <div class="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between lg:px-8">
-            <p>&copy; {{ date('Y') }} Ultra Solutions Limited. All rights reserved.</p>
+            <p>&copy;{{ date('Y') }} Ultra Solutions Limited. All rights reserved.</p>
             <a href="#top" class="inline-flex items-center gap-1 hover:text-white">Back to top <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i></a>
         </div>
     </div>

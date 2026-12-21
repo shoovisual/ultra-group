@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'Ultra Solutions — Contact us')
+@section('title', 'Ultra Solutions Contact us')
 @section('description', 'Talk to the Ultra Solutions team in Dar es Salaam about PPE, workwear, and bespoke branding.')
 
 @section('content')
@@ -10,7 +10,7 @@
             eyebrow="Contact us"
             title="Tell us what your team needs."
         >
-            Product enquiries, bulk PPE supply or bespoke uniforms and branding — start a conversation with Ultra Solutions. Share your requirements and request a quotation.
+            Product enquiries, bulk PPE supply or bespoke uniforms and branding start a conversation with Ultra Solutions. Share your requirements and request a quotation.
         </x-inner-hero>
 
         <section class="mx-auto grid max-w-7xl items-start gap-10 px-6 py-16 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-14 lg:px-8 lg:py-20">
@@ -21,26 +21,28 @@
 
                 <div class="mt-8 space-y-6 text-sm">
                     <div class="flex gap-3">
-                        <i data-lucide="phone" class="mt-0.5 h-4 w-4 shrink-0 text-ink"></i>
+                        <i data-lucide="phone" class="mt-0.5 h-6 w-6 shrink-0 text-muted"></i>
                         <div>
-                            <p class="text-[11px] font-semibold tracking-[0.16em] text-[#8d8b86] uppercase">Call our team</p>
+                            <p class="text-[12px] font-semibold text-[#8d8b86] uppercase">Call our team</p>
                             <a href="{{ $phoneHref }}" class="mt-1 block text-lg font-bold tracking-[-0.02em] hover:text-muted">{{ $phone }}</a>
                         </div>
                     </div>
                     <div class="flex gap-3">
-                        <i data-lucide="mail" class="mt-0.5 h-4 w-4 shrink-0 text-ink"></i>
+                        <i data-lucide="mail" class="mt-0.5 h-6 w-6 shrink-0 text-muted"></i>
                         <div>
-                            <p class="text-[11px] font-semibold tracking-[0.16em] text-[#8d8b86] uppercase">Email sales</p>
+                            <p class="text-[12px] font-semibold text-[#8d8b86] uppercase">Email sales</p>
                             <a href="mailto:{{ $email }}" class="mt-1 block font-bold hover:text-muted">{{ $email }}</a>
                         </div>
                     </div>
                 </div>
 
                 <article class="mt-8 bg-[#f3f2ee] p-6">
-                    <div class="flex gap-3">
-                        <i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-ink"></i>
-                        <div class="min-w-0">
-                            <p class="text-[11px] font-semibold tracking-[0.16em] text-[#8d8b86] uppercase">Find us in {{ $city }}</p>
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="map-pin" class="mt-0.5 h-6 w-6 text-ink"></i>
+                            <p class="text-sm font-semibold text-ink uppercase">Find us in {{ $city }}</p>
+                        </div>
+                        <div class="">
                             <h3 class="mt-3 max-w-48 text-xl font-bold leading-tight tracking-[-0.03em]">{{ $address }}</h3>
                             <p class="mt-3 text-sm leading-relaxed text-[#6a6862]">{{ $postalLine }}<br>{{ $country }}</p>
                             @if ($websiteHref)
@@ -51,7 +53,7 @@
                 </article>
             </div>
 
-            <form method="post" action="{{ route('quote-requests.store') }}" class="rounded-lg bg-[#f6f5f1] p-6 sm:p-8">
+            <form method="post" action="{{ route('quote-requests.store') }}" class="bg-[#f6f5f1] p-6 sm:p-8">
                 @csrf
                 <input type="hidden" name="source" value="contact">
                 <input type="hidden" name="redirect" value="{{ route('contact') }}">

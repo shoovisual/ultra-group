@@ -4,15 +4,19 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noindex">
-        <title>Admin sign in — Ultra Solutions</title>
+        <title>Admin sign in Ultra Solutions</title>
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800" rel="stylesheet">
+        {{-- favicon --}}
+        <link rel="icon" type="image/x-icon" href="{{ asset('images/favicon.ico') }}">
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="min-h-screen bg-[#141414] text-ink antialiased">
         <main class="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-12">
-            <img src="{{ asset('images/main-logo-white.svg') }}" alt="Ultra Solutions" class="w-36">
-            <form method="post" action="{{ route('admin.login.store') }}" class="mt-8 bg-white p-8">
+            <div class="flex justify-center mx-auto">
+                <img src="{{ asset('images/main-logo-white.svg') }}" alt="Ultra Solutions" class="w-50">
+            </div>
+            <form method="post" action="{{ route('admin.login.store') }}" class="mt-10 bg-white p-8">
                 @csrf
                 <p class="text-[11px] font-semibold tracking-[0.16em] text-[#8a8a8a] uppercase">Admin panel</p>
                 <h1 class="mt-2 text-2xl font-bold tracking-[-0.03em]">Sign in</h1>
@@ -36,7 +40,6 @@
                     <i data-lucide="arrow-right" class="h-4 w-4"></i>
                 </button>
             </form>
-            <a href="{{ route('home') }}" class="mt-6 text-sm text-white/60 hover:text-white">Back to the website</a>
         </main>
     </body>
 </html>

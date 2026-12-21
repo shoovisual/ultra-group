@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'Ultra Solutions — Products')
+@section('title', 'Ultra Solutions Products')
 @section('description', 'Personal protective equipment and workwear supplied by Ultra Solutions in Tanzania.')
 
 @section('content')
@@ -82,9 +82,9 @@
                 <div>
                     <x-section-header>From one conversation</x-section-header>
                     <h2 class="mt-3 text-3xl font-extrabold tracking-[-0.03em]">One brief. PPE, workwear and your identity.</h2>
-                    <p class="mt-3 max-w-xl text-sm leading-relaxed text-muted">Bring the task, the hazards and the team size. We will come back with a practical range — products, sizes and, where you need it, branding.</p>
+                    <p class="mt-3 max-w-xl text-sm leading-relaxed text-muted">Bring the task, the hazards and the team size. We will come back with a practical range products, sizes and, where you need it, branding.</p>
                 </div>
-                <a href="{{ route('contact') }}" class="inline-flex w-fit items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-ink transition hover:bg-primary">Discuss your requirements</a>
+                <a href="{{ route('contact') }}" class="inline-flex w-fit items-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-ink transition hover:bg-primary">Discuss your requirements</a>
             </div>
         </section>
     </main>

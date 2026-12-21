@@ -28,7 +28,7 @@
             @endif
 
             @if (filled($eyebrow))
-                <x-section-header @class(['mt-8' => filled($breadcrumb)]) :color="$eyebrowColor">{{ $eyebrow }}</x-section-header>
+                <x-section-header @class(['mt-8' => filled($breadcrumb)]) color="#fff">{{ $eyebrow }}</x-section-header>
             @endif
 
             <h1 @class([

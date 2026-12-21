@@ -66,13 +66,13 @@
                         <a href="#contact" class="inline-flex items-center bg-primary px-5 py-3 gap-2 text-sm font-semibold text-ink transition hover:bg-primary">Request a quote <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
                         <a href="#approach" class="inline-flex items-center gap-2 text-sm font-semibold text-white/85 hover:text-white">
                             Explore our approach
-                            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                            <i data-lucide="arrow-down" class="h-4 text-primary w-4"></i>
                         </a>
                     </div>
                 </div>
                 <div class="flex flex-col">
                     <x-lazy-image :src="asset('images/home/hero.jpg')" alt="Two colleagues in yellow hard hats reviewing a tablet in a warehouse" eager class="h-72 w-full sm:h-112 lg:h-auto lg:min-h-130 lg:flex-1" />
-                    <p class="px-6 py-4 text-sm text-white/65 lg:px-8">Reviewed on site, with the people who wear it.</p>
+                    <p class="px-6 py-4 text-sm text-white/65 border-primary lg:px-8"><span class="border-l-2 pl-2 border-primary">Reviewed on site, with the people who wear it.</span></p>
                 </div>
             </div>
         </section>
@@ -208,7 +208,7 @@
                 </div>
             </div>
             <div class="workwear-copy flex flex-col justify-center">
-                <x-section-header color="#F5B400">Made for your team</x-section-header>
+                <x-section-header color="#fff">Made for your team</x-section-header>
                 <h2 class="mt-5 max-w-lg text-4xl font-semibold tracking-[-0.04em] text-balance sm:text-5xl sm:leading-[1.05]">Workwear that works. A brand that belongs.</h2>
                 <p class="mt-5 max-w-lg text-sm leading-relaxed text-white/70">From the first design to a bulk uniform order, our tailoring and customization services bring consistency, practicality and a professional identity to your workforce.</p>
                 <dl class="mt-8 max-w-xl border-b border-white/15 text-sm">
@@ -276,7 +276,7 @@
                 </ol>
                 <p class="mt-12 flex flex-wrap items-baseline gap-x-3 border-t border-[#e3e1db] pt-5 text-sm">
                     <span class="text-xs font-bold tracking-[0.14em] uppercase">Customer partnership</span>
-                    <span class="text-[#6b6b6b]">We listen, understand and collaborate � rather than simply sell products.</span>
+                    <span class="text-[#6b6b6b]">We listen, understand and collaborate  rather than simply sell products.</span>
                 </p>
             </div>
         </section>
@@ -291,7 +291,7 @@
                         @foreach ([
                             ['Strengthening local capacity', 'Developing tailoring and manufacturing skills, employment and productive capacity in Tanzania.'],
                             ['Making resources go further', 'Prioritizing durable products, responsible sourcing, resource efficiency and reduced waste.'],
-                            ['Growing with purpose', 'Expanding access, exploring innovation and building strategic partnerships � with a long-term ambition to serve wider African markets.'],
+                            ['Growing with purpose', 'Expanding access, exploring innovation and building strategic partnerships  with a long-term ambition to serve wider African markets.'],
                         ] as [$title, $body])
                             <li class="border-t border-line py-5">
                                 <h3 class="text-sm font-bold">{{ $title }}</h3>

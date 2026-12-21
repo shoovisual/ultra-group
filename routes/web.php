@@ -10,12 +10,16 @@ use App\Http\Controllers\Admin\QuoteController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SolutionController as AdminSolutionController;
 use App\Http\Controllers\ContactController;
-use App\Http\Controllers\HomeController; 
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SolutionController;
 use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\QuoteRequestController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MigrationController;
+use App\Http\Controllers\MigrateFreshController;
+use App\Http\Controllers\DbSeedController;
+
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', [AboutController::class, 'index'])->name('about');
@@ -30,6 +34,11 @@ Route::post('/quote-requests/product', [QuoteRequestController::class, 'storePro
 Route::post('/quote-requests', [QuoteRequestController::class, 'storeWebsite'])->name('quote-requests.store');
 Route::get('/quotations/{quote}/pdf', [QuotationController::class, 'pdf'])->name('quotation.pdf')->middleware('signed');
 Route::get('/quotations/{quote}', [QuotationController::class, 'show'])->name('quotation.show')->middleware('signed');
+
+// Migration and Seed route
+Route::get('/migrate', [MigrationController::class, 'migrate']);
+Route::get('/migrate-fresh', [MigrateFreshController::class, 'freshMigrateAndSeed']);
+Route::get('/db-seed', [DbSeedController::class, 'seed']);
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('guest')->group(function () {

@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'Ultra Solutions — Our solutions')
+@section('title', 'Ultra Solutions Our solutions')
 @section('description', 'Personal protective equipment, industrial and corporate workwear, and custom uniforms for teams across Tanzania.')
 
 @section('content')

@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', $article->title.' — Ultra Solutions')
+@section('title', $article->title.' Ultra Solutions')
 @section('description', $article->excerpt ?: $article->title)
 
 @section('content')
@@ -13,8 +13,8 @@
                         <span aria-hidden="true"> / </span>
                         <a href="{{ route('news') }}" class="hover:text-ink">News and articles</a>
                     </p>
-                    <p class="mt-8 text-[11px] font-semibold tracking-[0.16em] text-[#8a8a8a] uppercase">{{ $article->category }} · {{ $article->published_at->format('j F Y') }}</p>
-                    <h1 class="mt-4 text-4xl font-semibold tracking-[-0.04em] text-balance sm:text-5xl sm:leading-[1.05]">{{ $article->title }}</h1>
+                    <p class="mt-8 text-[11px] font-semibold text-[#8a8a8a] uppercase">{{ $article->category }} · {{ $article->published_at->format('j F Y') }}</p>
+                    <h1 class="mt-4 text-5xl font-semibold tracking-[-0.04em] text-balance sm:text-6xl sm:leading-[1.05]">{{ $article->title }}</h1>
                     @if ($article->excerpt)
                         <p class="mt-5 text-lg leading-relaxed text-[#5c5c5c]">{{ $article->excerpt }}</p>
                     @endif
@@ -27,10 +27,6 @@
                 @foreach ($article->paragraphs() as $paragraph)
                     <p>{{ $paragraph }}</p>
                 @endforeach
-                <a href="{{ route('news') }}" class="inline-flex items-center gap-2 pt-4 text-sm font-semibold hover:underline">
-                    <i data-lucide="arrow-left" class="h-4 w-4"></i>
-                    All news and articles
-                </a>
             </div>
         </article>
 

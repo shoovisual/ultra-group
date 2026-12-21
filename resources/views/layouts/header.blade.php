@@ -31,7 +31,7 @@
             <a href="{{ route('solutions') }}" class="{{ $navLink(request()->routeIs('solutions')) }}">Our solutions</a>
             <a href="{{ route('products') }}" class="{{ $navLink(request()->routeIs('products', 'product')) }}">Products</a>
             <a href="{{ url('/#industries') }}" class="{{ $navLink(false) }}">Industries</a>
-            <a href="{{ route('news') }}" class="{{ $navLink(request()->routeIs('news', 'news.show')) }}">News and articles</a>
+            <a href="{{ route('news') }}" class="{{ $navLink(request()->routeIs('news', 'news.show')) }}">News & articles</a>
             <a href="{{ route('contact') }}" class="{{ $navLink(request()->routeIs('contact')) }}">Contact</a>
         </nav>
 
