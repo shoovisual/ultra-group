@@ -64,12 +64,12 @@
                             @if ($solution->card_tags)
                                 <p class="mt-5 text-xs leading-relaxed text-[#8a8a8a]">{{ implode(' • ', $solution->card_tags) }}</p>
                             @endif
-                            <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                            <div class="mt-8 flex flex-wrap items-center gap-x-2 gap-y-3">
                                 <a href="{{ $solution->ctaUrl() }}" class="inline-flex items-center gap-2 bg-ink px-5 py-3 text-sm font-semibold text-white transition hover:bg-black">
                                     {{ $solution->cta_label ?: 'Talk to our team' }}
                                     <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
                                 </a>
-                                <a href="{{ route('contact') }}" class="text-sm font-semibold hover:underline">Discuss your needs</a>
+                                <a href="{{ route('contact') }}" class="text-sm font-semibold border px-5 py-3 hover:underline">Discuss your needs</a>
                             </div>
                             @if ($solution->slug === 'ppe' && $ppePhone)
                                 <p class="mt-5 text-xs text-[#8a8a8a]">PPE enquiries: <a href="{{ $ppePhoneHref }}" class="hover:text-ink">{{ $ppePhone }}</a></p>
