@@ -2,16 +2,25 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class AdminUserSeeder extends Seeder
 {
     public function run(): void
     {
-        User::firstOrCreate(
-            ['email' => env('ADMIN_EMAIL', 'admin@ultrasolutions.co.tz')],
-            ['name' => 'Ultra Solutions Admin', 'password' => env('ADMIN_PASSWORD', 'password')],
+        DB::table('users')->updateOrInsert(
+            ['email' => 'admin@ultrasolutions.co.tz'],
+            [
+                'name' => 'Ultra Admin',
+                'email' => 'admin@ultrasolutions.co.tz',
+                'email_verified_at' => now(),
+                'password' => Hash::make('@UltrAdmin#64'),
+                'remember_token' => str()->random(10),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]
         );
     }
 }
