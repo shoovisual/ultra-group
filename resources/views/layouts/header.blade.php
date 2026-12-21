@@ -23,7 +23,7 @@
 <header id="top" class="sticky top-0 z-40 border-b border-[#eceae4] bg-white">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 px-6 py-3.5 lg:px-8">
         <a href="{{ url('/') }}" class="order-1 flex items-center gap-2.5" aria-label="Ultra Solutions home">
-            <img src="{{ asset('images/main-logo.svg') }}" alt="Ultra Solutions logo" class="w-23">
+            <img src="{{ asset('images/main-logo.svg') }}" alt="Ultra Solutions logo" class="md:w-30 w-20">
         </a>
 
         <nav id="site-menu" data-menu class="site-nav order-3 lg:order-2 lg:mx-auto" aria-label="Primary">
